@@ -1,5 +1,17 @@
 # slack-cli
 
+## 4.17.0
+
+### Minor Changes
+
+- 98bef75: The `slack init` command no longer asks "Do you want to add an existing app?". Pass `--app` with an app ID, or `--environment`, to link an existing app while initializing, and add `--team` and `--environment` to skip the remaining prompts: `slack init --app A0123456789 --team T0123456789 --environment local`. If the app can't be linked, the command exits with the error and suggests the `slack app link` command, since the project is already initialized. Without either flag, the next steps point to the `slack app link` command.
+
+### Patch Changes
+
+- 5b71a35: The `slack create` command now accepts the `--environment` flag in any case, like `slack app link`, and rejects `deploy` before creating the project, since only `local` and `deployed` can link an app.
+- a52b027: `slack create --subdir /` now creates the project from the root of the template on Windows, like it does on macOS and Linux, instead of returning an error that the path must be relative.
+- c135a20: The `slack run` command now exits successfully when the connection to Slack closes cleanly, instead of exiting with a `local_app_run_clean_exit` error.
+
 ## 4.16.0
 
 ### Minor Changes
